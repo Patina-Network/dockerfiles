@@ -28,6 +28,7 @@ runs:
     - name: Setup
       uses: tahminator/pipeline/actions/setup@1.0.65
       with:
+        GITHUB_SCRIPTS_DIR: ./.ci/scripts
         AZURE_CLIENT_ID: ${{ inputs.AZURE_CLIENT_ID }}
         AZURE_CLIENT_SECRET: ${{ inputs.AZURE_CLIENT_SECRET }}
         AZURE_TENANT_ID: ${{ inputs.AZURE_TENANT_ID }}
@@ -37,4 +38,4 @@ runs:
 
     - name: Test CI scripts
       shell: bash
-      run: bun run --cwd .github/scripts test
+      run: bun run --cwd .ci/scripts test
