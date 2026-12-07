@@ -15,4 +15,4 @@ runs:
   steps:
     - name: Run script
       shell: bash
-      run: bun run .github/scripts/src/build-images --ver="${{ inputs.VERSION }}" --shouldUpload "${{ inputs.SHOULD_UPLOAD }}"
+      run: bun run .ci/scripts/src/build-images --ver="${{ inputs.VERSION }}" --shouldUpload "${{ inputs.SHOULD_UPLOAD }}"
