@@ -26,7 +26,7 @@ runs:
   using: "composite"
   steps:
     - name: Setup
-      uses: tahminator/pipeline/actions/setup@1.0.65
+      uses: tahminator/pipeline/actions/setup@1.1.0
       with:
         GITHUB_SCRIPTS_DIR: ./.ci/scripts
         AZURE_CLIENT_ID: ${{ inputs.AZURE_CLIENT_ID }}
