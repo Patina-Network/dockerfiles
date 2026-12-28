@@ -1,0 +1,32 @@
+version: 2
+
+multi-ecosystem-groups:
+  main:
+    schedule: { interval: weekly }
+    commit-message: { prefix: "deps(main)" }
+  cicd:
+    schedule: { interval: weekly }
+    commit-message: { prefix: "deps(ci)" }
+
+updates:
+  # main
+  - package-ecosystem: docker
+    directories:
+      - /src/gerrit
+      - /src/pg-az
+    patterns: ["*"]
+    cooldown: { default-days: 7 }
+    multi-ecosystem-group: main
+  # cicd
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - "/.github/composite/**"
+    patterns: ["*"]
+    cooldown: { default-days: 7 }
+    multi-ecosystem-group: cicd
+  - package-ecosystem: bun
+    directory: /.ci/scripts
+    patterns: ["*"]
+    cooldown: { default-days: 7 }
+    multi-ecosystem-group: cicd
