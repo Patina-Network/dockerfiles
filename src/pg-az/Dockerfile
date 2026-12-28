@@ -1,4 +1,4 @@
-FROM postgres:16-alpine
+FROM postgres:19-alpine
 
 RUN apk add py3-pip python3
 RUN apk add gcc musl-dev python3-dev libffi-dev openssl-dev cargo make
